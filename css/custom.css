@@ -1,12 +1,13 @@
 /* Custom overrides on top of the Stylish Portfolio theme */
 
-/* Swap the stock stationery photos for a clean brand-color gradient */
+/* Swap the stock stationery photos for a clean brand-color gradient,
+   sampled from the purple in her earrings */
 .masthead {
-  background: linear-gradient(135deg, #0f4c5c 0%, #1D809F 100%) !important;
+  background: linear-gradient(135deg, #3c1e52 0%, #9147AC 100%) !important;
 }
 
 .callout {
-  background: linear-gradient(135deg, #1D809F 0%, #0f4c5c 100%) !important;
+  background: linear-gradient(135deg, #9147AC 0%, #3c1e52 100%) !important;
 }
 
 .callout .cert-list li {
