@@ -1,0 +1,92 @@
+/* Saba Kakavand: personal site. Two fonts (Inter for text, Source Serif 4 for headings),
+   the same colours as the rental market project. */
+
+:root {
+  --cream: #f7f1e5;
+  --paper: #fffaf0;
+  --navy: #1d2b4a;
+  --accent: #c8553d;
+  --muted: #6f6555;
+  --line: #e3d8c4;
+  --sans: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--cream); color: var(--navy); font: 16px/1.65 var(--sans); }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
+h1 { font-size: 3.2rem; margin-bottom: 18px; }
+h2 { font-size: 2rem; margin-bottom: 28px; }
+h3 { font-size: 1.25rem; margin-bottom: 6px; }
+p { margin: 0 0 12px; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+main section { padding: 70px 0 30px; }
+main section + section { border-top: 1px solid var(--line); }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+          padding: 14px 28px; background: rgba(247, 241, 229, .94); border-bottom: 1px solid var(--line); }
+.brand { font: 700 1.1rem var(--serif); color: var(--navy); }
+.topbar nav a { color: var(--navy); margin-left: 22px; font-size: .95rem; font-weight: 500; }
+
+/* intro */
+.hero { display: grid; grid-template-columns: 1fr 260px; gap: 50px; align-items: center; padding-top: 80px; padding-bottom: 60px; }
+.eyebrow, .tags, .when { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 1.15rem; color: #3d4760; max-width: 640px; }
+.portrait { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 6px solid var(--paper);
+            box-shadow: 0 10px 30px rgba(29, 43, 74, .15); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.button { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--navy); color: var(--paper);
+          font-weight: 600; font-size: .95rem; border: 1px solid var(--navy); }
+.button:hover { text-decoration: none; background: var(--accent); border-color: var(--accent); }
+.button.ghost { background: transparent; color: var(--navy); }
+.button.ghost:hover { background: var(--navy); color: var(--paper); }
+
+/* projects */
+.project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; margin-bottom: 40px;
+           background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.project > img { border-radius: 8px; border: 1px solid var(--line); }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--navy); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.links a { margin-right: 18px; font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: -18px 0 44px; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.gallery figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+
+/* experience and education */
+.job { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding-bottom: 26px; }
+.when { padding-top: 4px; color: var(--accent); font-weight: 600; }
+.where { color: var(--muted); font-weight: 500; }
+
+/* skills and the rest */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--line); }
+.two h3, .three h3 { margin-bottom: 14px; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 500; }
+.plain { padding-left: 18px; margin: 0; }
+.plain li { margin-bottom: 6px; }
+
+/* contact */
+footer { margin-top: 60px; padding: 60px 0 80px; background: var(--navy); color: var(--paper); }
+footer h2 { color: var(--paper); margin-bottom: 10px; }
+footer .button { background: var(--paper); color: var(--navy); border-color: var(--paper); }
+footer .button.ghost { background: transparent; color: var(--paper); }
+
+/* phones and small screens */
+@media (max-width: 800px) {
+  h1 { font-size: 2.4rem; }
+  .hero, .project, .cards, .two, .three, .gallery { grid-template-columns: 1fr; }
+  .portrait { width: 180px; height: 180px; order: -1; }
+  .gallery { margin-top: 0; }
+  .job { grid-template-columns: 1fr; gap: 0; }
+  .topbar nav { display: none; }
+}
