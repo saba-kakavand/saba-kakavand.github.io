@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Operations KPI Report · Saba Kakavand</title>
+<link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Colours and spacing the report expects from its runtime, matched to the website. */
+:root{
+  --font-anthropic-sans: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-fg:#1d2b4a; --color-fg-muted:#5b6577; --color-bg:#fffaf0; --color-panel:#f7f1e5;
+  --color-border-line:#e3d8c4; --color-ok:#5f8f5a; --color-warn:#d9952b; --color-bad:#c8553d;
+  --cds-gap-sm:8px; --cds-text-secondary:#5b6577;
+  --cds-chart-axis:#8a8270; --cds-chart-grid:#ece3d2; --cds-chart-muted:#a9a293; --cds-chart-reference:#8a8270;
+  --cds-chart-status-critical:#c8553d;
+  --cds-surface-popover:#fff; --cds-shadow-popover:0 4px 14px rgba(29,43,74,.18);
+}
+body{margin:0;background:#f7f1e5;font-family:var(--font-anthropic-sans)}
+.page-note{max-width:1180px;margin:0 auto;padding:18px 16px 10px;color:#1d2b4a;font-size:14px;line-height:1.5}
+.page-note a{color:#c8553d;font-weight:600;text-decoration:none}
+.page-note p{margin:6px 0 0;max-width:860px}
+.page-note .tag{display:inline-block;background:#1d2b4a;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin-right:6px}
+#dash-root{max-width:1180px;margin:0 auto 32px;background:#fffaf0;border:1px solid #e3d8c4;border-radius:10px;overflow:hidden}
+.dash-skeleton{min-height:60px;background:linear-gradient(90deg,#f3ecdd,#faf5ea,#f3ecdd);border-radius:6px}
+</style>
+</head>
+<body>
+<div class="page-note">
+  <a href="../../#projects">&larr; Back to Saba Kakavand</a>
+  <p><span class="tag">Sample data</span>A KPI report for a building automation system, modelled on the dashboards I built at &Eacute;TS.
+  The real building data is confidential, so every number here comes from a sample data set: 30 sensors in five zones over 28 days,
+  with faults planted in it (a historian outage, a network loss in the atrium, a failing office sensor, a cooling fault in the server room).
+  Click a zone or an indicator to filter the whole report.</p>
+</div>
+<div id="dash-root">
+<style>
+#dash-root{--dash-gutter:0}
+.pb{container-type:inline-size;font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:13px}
+.pb .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--cds-gap-sm);padding:10px 16px;background:var(--color-fg);color:var(--color-bg)}
+.pb .bar h1{margin:0;font-size:16px;font-weight:600}
+.pb .bar .meta{font-size:12px;opacity:.85}
+.pb .tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--color-border-line);background:var(--color-panel);overflow-x:auto}
+.pb .tab{appearance:none;border:0;background:none;color:var(--color-fg-muted);font:inherit;font-size:13px;padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.pb .tab.on{color:var(--color-fg);font-weight:600;border-bottom-color:currentColor}
+.pb .canvas{background:var(--color-bg);padding:12px;display:flex;flex-direction:column;gap:12px}
+.pb .slicers{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}
+.pb .slicer{display:flex;flex-direction:column;gap:4px}
+.pb .st{font-size:11px;font-weight:600;color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.05em}
+.pb .chips{display:flex;flex-wrap:wrap;gap:4px}
+.pb .chip{appearance:none;font:inherit;font-size:12px;padding:5px 10px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:2px;cursor:pointer}
+.pb .chip.on{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.pb .clear{appearance:none;border:0;background:none;color:var(--color-fg-muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:5px 0}
+.pb .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.pb .s4{grid-column:span 4}.pb .s5{grid-column:span 5}.pb .s6{grid-column:span 6}.pb .s7{grid-column:span 7}.pb .s8{grid-column:span 8}.pb .s12{grid-column:span 12}
+.pb .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+@container (max-width: 820px){.pb .s4,.pb .s5,.pb .s6,.pb .s7,.pb .s8{grid-column:span 12}}
+.pb .vis{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);min-width:0;position:relative}
+.pb .vt{font-size:13px;font-weight:600;margin:0 0 2px}
+.pb .vs{font-size:11px;color:var(--color-fg-muted);margin:0 0 8px}
+.pb .layer{display:flex;align-items:baseline;gap:10px;margin:8px 0 -2px}
+.pb .layer .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);font-weight:600;font-size:12px;flex:none}
+.pb .layer h2{margin:0;font-size:15px;font-weight:600}
+.pb .layer .q{color:var(--color-fg-muted);font-size:12px}
+.pb .kpi{text-align:center;padding:14px 10px}
+.pb .kpi .cv{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+.pb .kpi .cl{font-size:12px;color:var(--color-fg-muted);margin-top:2px}
+.pb .kpi .cd{font-size:11px;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.pb .kpi .cc{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-fg-muted);margin-bottom:4px}
+.pb .is-good{color:var(--color-ok)}
+.pb .is-bad{color:var(--color-bad)}
+.pb .is-warn{color:var(--color-warn)}
+.pb .narr{font-size:13px;line-height:1.55;margin:0}
+.pb .narr b{font-weight:600;font-variant-numeric:tabular-nums}
+.pb .chart{position:relative;min-height:200px;width:100%}
+.pb .chart svg{display:block;overflow:visible}
+.pb .chart text{fill:var(--cds-text-secondary);font-size:11px;font-family:var(--font-anthropic-sans)}
+.pb .chart .grid line{stroke:var(--cds-chart-grid)}
+.pb .chart .domain,.pb .chart .tick line{stroke:var(--cds-chart-axis)}
+.pb .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--color-fg-muted);margin-bottom:6px}
+.pb .legend span{display:inline-flex;align-items:center;gap:5px}
+.pb .sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pb .tip{position:absolute;pointer-events:none;z-index:5;background:var(--cds-surface-popover);border:1px solid var(--color-border-line);box-shadow:var(--cds-shadow-popover);border-radius:4px;padding:6px 10px;font-size:11px;color:var(--color-fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pb .tip .t{color:var(--cds-text-secondary);margin-bottom:3px}
+.pb .tip div.r{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.pb .fail{color:var(--color-fg-muted);font-size:11px}
+.pb .tw{overflow-x:auto}
+.pb .tw.tall{max-height:330px;overflow-y:auto}
+.pb table.t{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.pb table.t th{text-align:left;font-weight:600;padding:6px 8px;border-bottom:2px solid var(--color-border-line);white-space:nowrap;vertical-align:bottom;background:var(--color-panel);position:sticky;top:0}
+.pb table.t td{padding:5px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pb table.t .n{text-align:right}
+.pb table.click tbody tr{cursor:pointer}
+.pb table.click tbody tr:hover td{background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
+.pb table.t tr.sel td{background:color-mix(in srgb,var(--color-fg) 9%,transparent);font-weight:600}
+.pb table.t tr.dim td{opacity:.45}
+.pb td.cf-bad{background:color-mix(in srgb,var(--color-bad) 16%,transparent)}
+.pb td.cf-warn{background:color-mix(in srgb,var(--color-warn) 14%,transparent)}
+.pb td.cf-ok{background:color-mix(in srgb,var(--color-ok) 12%,transparent)}
+.pb .dbar{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.pb .dbar i{display:inline-block;height:10px;border-radius:1px;background:var(--color-bad);opacity:.7}
+.pb .pill{display:inline-block;padding:1px 7px;border-radius:2px;font-weight:600;font-size:11px;border:1px solid currentColor}
+.pb .wrap td,.pb .wrap th{white-space:normal}
+.pb details summary{cursor:pointer;font-weight:600}
+.pb details dl{margin:8px 0 0;font-size:12px;line-height:1.5}
+.pb details dt{font-weight:600;margin-top:8px}
+.pb details dd{margin:0;color:var(--color-fg-muted)}
+.pb .ov{display:flex;flex-direction:column;gap:12px}
+.pb [hidden]{display:none!important}
+.pb [data-dash-source-state=refreshing]{opacity:.5}
+</style>
+
+<div class="pb">
+  <div class="bar" id="titlebar">
+    <h1>Building Operations KPI Report</h1>
+    <div class="meta">Sample data · fictional five-zone campus building · <span data-draw="asof" data-source="sensor_daily">—</span></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab on" data-tab="overview" role="tab" aria-selected="true">Report</button>
+    <button class="tab" data-tab="about" role="tab" aria-selected="false">How the KPIs work</button>
+  </nav>
+
+  <div class="canvas">
+    <div class="vis slicers" id="slicers">
+      <div class="slicer">
+        <div class="st">Zone</div>
+        <div class="chips" role="group" aria-label="Zone">
+          <button class="chip on" data-zone="ALL" aria-pressed="true">All zones</button>
+          <button class="chip" data-zone="Z1" aria-pressed="false">Server room</button>
+          <button class="chip" data-zone="Z2" aria-pressed="false">Wet lab</button>
+          <button class="chip" data-zone="Z3" aria-pressed="false">Open offices</button>
+          <button class="chip" data-zone="Z4" aria-pressed="false">Classrooms</button>
+          <button class="chip" data-zone="Z5" aria-pressed="false">Atrium and lobby</button>
+        </div>
+      </div>
+      <div class="slicer">
+        <div class="st">Indicator</div>
+        <div class="chips" role="group" aria-label="Indicator">
+          <button class="chip on" data-ind="ALL" aria-pressed="true">All indicators</button>
+          <button class="chip" data-ind="Temperature" aria-pressed="false">Temperature</button>
+          <button class="chip" data-ind="Airflow" aria-pressed="false">Airflow</button>
+          <button class="chip" data-ind="Pressure" aria-pressed="false">Pressure</button>
+          <button class="chip" data-ind="CO2" aria-pressed="false">CO₂</button>
+        </div>
+      </div>
+      <div class="slicer">
+        <div class="st">Period</div>
+        <div class="chips" role="group" aria-label="Period">
+          <button class="chip on" data-win="7" aria-pressed="true">Last 7 days</button>
+          <button class="chip" data-win="14" aria-pressed="false">Last 14 days</button>
+        </div>
+      </div>
+      <div class="slicer">
+        <div class="st">Compared with</div>
+        <div style="padding:5px 0;font-size:12px" data-draw="compare" data-source="sensor_daily">—</div>
+      </div>
+      <div class="slicer"><div class="st">&nbsp;</div><button class="clear" id="reset">Clear filters</button></div>
+    </div>
+
+    <section id="overview" class="page ov">
+      <div class="cards" id="cards">
+        <div class="vis kpi" id="card-inrange">
+          <div class="cc">2 · Indicators</div>
+          <div class="cv" data-draw="v_inrange">—</div>
+          <div class="cl">Readings within range</div>
+          <div class="cd" data-draw="d_inrange">—</div>
+        </div>
+        <div class="vis kpi" id="card-high">
+          <div class="cc">3 · Alarm severity</div>
+          <div class="cv" data-draw="v_high">—</div>
+          <div class="cl">High-severity alarms</div>
+          <div class="cd" data-draw="d_high">—</div>
+        </div>
+        <div class="vis kpi" id="card-avail">
+          <div class="cc">4 · Data availability</div>
+          <div class="cv" data-draw="v_avail">—</div>
+          <div class="cl">Expected readings received</div>
+          <div class="cd" data-draw="d_avail">—</div>
+        </div>
+        <div class="vis kpi" id="card-sensors">
+          <div class="cc">4 · Data availability</div>
+          <div class="cv" data-draw="v_sensors">—</div>
+          <div class="cl">Sensors reporting (≥ 95%)</div>
+          <div class="cd" data-draw="d_sensors">—</div>
+        </div>
+        <div class="vis kpi" id="card-energy">
+          <div class="cc">5 · Energy</div>
+          <div class="cv" data-draw="v_kwh">—</div>
+          <div class="cl">kWh per m² per day</div>
+          <div class="cd" data-draw="d_kwh">—</div>
+        </div>
+      </div>
+
+      <div class="vis" id="narrative">
+        <div class="vt">Smart narrative</div>
+        <p class="narr">For <b data-draw="n_scope">—</b> over the <b data-draw="n_win">—</b>, readings stayed within range <b data-draw="n_inrange">—</b> of the time and sensors delivered <b data-draw="n_avail">—</b> of the readings expected. <span data-draw="n_alarms">—</span> <span data-draw="n_first">—</span></p>
+      </div>
+
+      <!-- 1 ZONES -->
+      <div class="layer" id="layer-zones"><span class="num">1</span><h2>Zones</h2><span class="q">Where is the problem?</span></div>
+      <div class="vis" id="vis-matrix">
+        <div class="vt">Zone scorecard</div>
+        <div class="vs">All indicators, selected period · click a row to filter the report · priority = (shortfall below 95% in range + shortfall below 95% data availability) × risk weight (High 3, Medium 2, Low 1) + 2 per high-severity alarm</div>
+        <div class="tw">
+          <table class="t click" id="zone-table" data-source="zone_summary" data-row-key="key">
+            <thead><tr>
+              <th data-field="zone_name">Zone</th>
+              <th data-field="risk_tier">Risk tier</th>
+              <th class="n" data-field="in_range_pct">In range %</th>
+              <th data-field="worst_indicator">Weakest indicator</th>
+              <th class="n" data-field="alarms_high">High alarms</th>
+              <th class="n" data-field="availability_pct">Data %</th>
+              <th class="n" data-field="sensors_reporting">Sensors OK</th>
+              <th class="n" data-field="kwh_per_m2_day">kWh/m²/d</th>
+              <th class="n" data-field="priority">Priority</th>
+              <th data-field="status">Status</th>
+            </tr></thead>
+            <tbody data-draw="zonetable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2 INDICATORS -->
+      <div class="layer" id="layer-indicators"><span class="num">2</span><h2>Indicators</h2><span class="q">What is wrong?</span></div>
+      <div class="grid">
+        <div class="vis s8" id="vis-indmatrix">
+          <div class="vt">In range % by zone and indicator</div>
+          <div class="vs">Share of readings within each indicator's threshold · red under 85%, amber 85–95%, green 95%+ · blank = no sensor of that type</div>
+          <div class="tw">
+            <table class="t" id="ind-table" data-source="ind_matrix">
+              <thead><tr><th>Zone</th><th class="n">Temperature</th><th class="n">Airflow</th><th class="n">Pressure</th><th class="n">CO₂</th></tr></thead>
+              <tbody data-draw="indtable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="vis s4" id="vis-indbar">
+          <div class="vt">In range % by indicator</div>
+          <div class="vs">Selected zone · click a bar to filter by indicator</div>
+          <div class="chart" id="indbar-chart" data-draw="indbar" data-source="ind_matrix" style="min-height:170px"></div>
+        </div>
+      </div>
+
+      <!-- 3 ALARM SEVERITY -->
+      <div class="layer" id="layer-alarms"><span class="num">3</span><h2>Alarm severity</h2><span class="q">How urgent is it?</span></div>
+      <div class="grid">
+        <div class="vis s4" id="vis-rules">
+          <div class="vt">Severity rules</div>
+          <div class="vs">Each indicator's alarms get a fixed severity and a target time to fix</div>
+          <table class="t wrap">
+            <thead><tr><th>Indicator</th><th>Severity</th><th>Why</th><th class="n">Fix within</th></tr></thead>
+            <tbody>
+              <tr><td>Temperature</td><td><span class="pill is-bad">High</span></td><td>Server rooms overheat fast; IT equipment at risk</td><td class="n">2 h</td></tr>
+              <tr><td>Airflow</td><td><span class="pill is-warn">Medium</span></td><td>Ventilation and comfort for occupants</td><td class="n">24 h</td></tr>
+              <tr><td>CO₂</td><td><span class="pill is-warn">Medium</span></td><td>Indoor air quality in occupied rooms</td><td class="n">24 h</td></tr>
+              <tr><td>Pressure</td><td><span class="pill">Low</span></td><td>Slow drift, little immediate risk</td><td class="n">72 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vis s4" id="vis-donut">
+          <div class="vt">Alarms by severity</div>
+          <div class="vs">Selected zone, indicator and period</div>
+          <div class="chart" id="donut-chart" data-draw="donut" data-source="alarm_sev"></div>
+        </div>
+        <div class="vis s4" id="vis-weekly">
+          <div class="vt">Alarms by week</div>
+          <div class="vs">Stacked by severity · selected zone and indicator</div>
+          <div class="chart" id="alarm-chart" data-draw="weekly" data-source="alarm_weekly"></div>
+        </div>
+        <div class="vis s12" id="vis-response">
+          <div class="vt">Alarm response vs target</div>
+          <div class="vs">Selected zone, indicator and period</div>
+          <div class="tw">
+            <table class="t" id="sev-table" data-source="alarm_sev" data-row-key="key">
+              <thead><tr>
+                <th data-field="severity">Severity</th>
+                <th class="n" data-field="alarms">Alarms</th>
+                <th class="n" data-field="open">Still open</th>
+                <th class="n" data-field="median_hours">Median hours to fix</th>
+                <th class="n" data-field="target_hours">Target hours</th>
+                <th class="n" data-field="within_target_pct">Fixed within target %</th>
+              </tr></thead>
+              <tbody data-draw="sevtable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 DATA AVAILABILITY -->
+      <div class="layer" id="layer-availability"><span class="num">4</span><h2>Sensor data availability</h2><span class="q">Can we trust the data?</span></div>
+      <div class="grid">
+        <div class="vis s7" id="vis-heat">
+          <div class="vt">Data availability by zone and day</div>
+          <div class="vs">Readings received ÷ readings expected (8,640 a day per sensor at the common 10-second interval) · selected indicator</div>
+          <div class="chart" id="heat-chart" data-draw="heat" data-source="avail_daily zones" style="min-height:170px"></div>
+        </div>
+        <div class="vis s5" id="vis-sensors">
+          <div class="vt">Sensors, least available first</div>
+          <div class="vs">Selected zone, indicator and period · fix these before trusting their KPIs</div>
+          <div class="tw tall">
+            <table class="t" id="sensor-table" data-source="sensor_summary" data-row-key="key">
+              <thead><tr>
+                <th data-field="sensor_id">Sensor</th>
+                <th data-field="indicator">Indicator</th>
+                <th class="n" data-field="availability_pct">Data %</th>
+                <th class="n" data-field="in_range_pct">In range %</th>
+                <th data-field="status">Status</th>
+              </tr></thead>
+              <tbody data-draw="sensortable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 ENERGY -->
+      <div class="layer" id="layer-energy"><span class="num">5</span><h2>Energy per zone</h2><span class="q">What does it cost to run?</span></div>
+      <div class="grid">
+        <div class="vis s5" id="vis-energy">
+          <div class="vt">Energy per day by zone</div>
+          <div class="vs">Average kWh per day, scheduled vs after hours · click a bar to filter</div>
+          <div class="chart" id="energy-chart" data-draw="energy" data-source="zone_summary"></div>
+        </div>
+        <div class="vis s7" id="vis-energy-trend">
+          <div class="vt">kWh per m² per day</div>
+          <div class="vs">Daily energy intensity by zone, so zones of different sizes compare fairly · shaded area is the selected period</div>
+          <div class="chart" id="energy-trend" data-draw="etrend" data-source="energy zones"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page" hidden>
+      <div class="grid">
+        <div class="vis s12" id="vis-layers">
+          <div class="vt">The five layers</div>
+          <div class="vs">How the data is organised, and the question each layer answers</div>
+          <div class="tw">
+            <table class="t wrap">
+              <thead><tr><th>#</th><th>Layer</th><th>What it is</th><th>Question it answers</th><th>KPI</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Zones</td><td>Building split into zones: server room, wet lab, offices, classrooms, atrium</td><td>Where is the problem?</td><td>Zone scorecard and priority</td></tr>
+                <tr><td>2</td><td>Indicators</td><td>Temperature, airflow, pressure, CO₂, each against its threshold</td><td>What is wrong?</td><td>In range % = readings within threshold ÷ readings received</td></tr>
+                <tr><td>3</td><td>Alarm severity</td><td>High (temperature), Medium (airflow, CO₂), Low (pressure)</td><td>How urgent is it?</td><td>Alarms by severity, time to fix vs target</td></tr>
+                <tr><td>4</td><td>Sensor data availability</td><td>Share of expected readings each sensor actually sent</td><td>Can we trust the data?</td><td>Data % = readings received ÷ readings expected; sensors reporting ≥ 95%</td></tr>
+                <tr><td>5</td><td>Energy per zone</td><td>Metered kWh per zone, also per m²</td><td>What does it cost to run?</td><td>kWh per m² per day, after-hours share</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="vis s12" id="vis-bridge">
+          <div class="vt">Same layers, prefab line</div>
+          <div class="vs">How each layer maps onto an industrialized-construction line</div>
+          <div class="tw">
+            <table class="t wrap">
+              <thead><tr><th>This report</th><th>Prefab line equivalent</th><th>Example KPI</th></tr></thead>
+              <tbody>
+                <tr><td>Zones</td><td>Stations or cells</td><td>KPIs per station: framing, sheathing, robot cell</td></tr>
+                <tr><td>Indicators within range</td><td>Quality</td><td>First-pass yield, placement accuracy within tolerance</td></tr>
+                <tr><td>Alarm severity</td><td>Severity-ranked faults</td><td>Jams and vision faults high, cosmetic defects low; MTTR</td></tr>
+                <tr><td>Sensor data availability</td><td>Data integrity</td><td>% of cycles with full telemetry, sensors reporting</td></tr>
+                <tr><td>Energy per zone</td><td>Efficiency</td><td>Energy or labour-hours per panel, cycle time vs takt</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="vis s12" id="vis-defs">
+          <details open>
+            <summary>Definitions</summary>
+            <dl>
+              <dt>In range %</dt><dd>Readings within the indicator's threshold ÷ readings received. Readings that never arrived are not counted here; they show up in data availability instead.</dd>
+              <dt>Data availability %</dt><dd>Readings received ÷ readings expected. Every sensor is resampled to a common 10-second interval, so 8,640 readings are expected per sensor per day.</dd>
+              <dt>Sensors reporting</dt><dd>Sensors that delivered at least 95% of their expected readings in the period. 50–95% is Partial, under 50% is Not reporting.</dd>
+              <dt>kWh per m² per day</dt><dd>Metered energy ÷ floor area ÷ days. Server rooms are always far higher per m², so compare each zone with its own history first.</dd>
+              <dt>Priority</dt><dd>(95 − in range %, if positive) + (95 − data %, if positive), times the zone's risk weight (High 3, Medium 2, Low 1), plus 2 per high-severity alarm. 15 or more means act now.</dd>
+              <dt>Change vs prior period</dt><dd>The selected period (last 7 or 14 days) against the same number of days just before it.</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</div>
+<script src="d3.min.js"></script>
+<script src="dash.js"></script>
+<script src="calcs.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

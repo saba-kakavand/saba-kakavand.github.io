@@ -1,0 +1,6 @@
+zone,zone_name,area_m2,risk_tier
+Z1,Server room,120,High
+Z2,Wet lab,300,High
+Z3,Open offices,900,Medium
+Z4,Classrooms,1200,Medium
+Z5,Atrium and lobby,600,Low
