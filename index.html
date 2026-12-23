@@ -49,10 +49,9 @@
         <article class="project featured">
             <a href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener"><img src="assets/img/project-rental.jpg" alt="Balloon chart: one balloon per Canadian city, height is the rent rise, size is vacancy, colour is average rent" /></a>
             <div class="project-text">
-                <p class="tags">Python · pandas · Streamlit · SVG / JavaScript · Plotly</p>
+                <p class="tags">Python · Streamlit · JavaScript</p>
                 <h3>A data story of Canada's rental market</h3>
-                <p>An interactive dashboard built from CMHC's Rental Market Survey. Each city is a balloon: its height is the 2-bedroom rent rise, its size the vacancy rate, its colour the average rent, and its string wobbles more when the rent rise is unsteady. The idea came from the house in <em>Up</em> and from neighbours who moved because of rent increases.</p>
-                <p>In October 2026 rent rises slowed almost everywhere (Canada went from +5.0% to +2.6%), and Calgary was the only city where rent went down.</p>
+                <p>CMHC rent data for 32 cities, drawn as balloons. Height is the rent rise, size is vacancy, colour is average rent, and the string wobbles when the rise is unsteady.</p>
                 <p class="links">
                     <a href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Open the live app →</a>
                     <a href="https://github.com/saba-kakavand/Canadian_Rental_Market" target="_blank" rel="noopener">Code and write-up on GitHub →</a>
@@ -64,10 +63,9 @@
         <article class="project featured">
             <a href="dashboards/bas-kpi/"><img src="assets/img/project-bas.jpg" alt="Building Operations KPI Report: zone and indicator filters, five KPI cards, a short written summary and a zone scorecard" /></a>
             <div class="project-text">
-                <p class="tags">KPI design · Building Automation System · data quality · D3.js</p>
+                <p class="tags">KPI design · BAS data · D3.js</p>
                 <h3>Building Operations KPI Report (ÉTS)</h3>
-                <p>A KPI report for a building automation system, modelled on the dashboards I built at ÉTS. It answers five questions in order: which zone has a problem, which indicator is off, how serious the alarms are, whether the sensors are reporting, and what the zone costs in energy. A priority score ranks the zones by how far they fall short of target, their risk tier and their high-severity alarms, and a short written summary describes the period.</p>
-                <p>The ÉTS building data is confidential, so this version runs on sample data: 30 sensors in five zones over 28 days, with faults planted in it for the report to find.</p>
+                <p>A building automation KPI report modelled on my dashboards at ÉTS. It ranks zones by risk and walks from alarms to sensor data quality to energy. It runs on sample data, since the real data is confidential.</p>
                 <p class="links">
                     <a href="dashboards/bas-kpi/">Open the report →</a>
                 </p>
@@ -85,12 +83,11 @@
                     <a href="assets/img/project-exhibit.jpg" target="_blank"><img src="assets/img/project-exhibit.jpg" alt="The Garden of Sensors installation at the ÉTS library" title="Live installation at the ÉTS library" /></a>
                     <a href="assets/img/project-artwork.jpg" target="_blank"><img src="assets/img/project-artwork.jpg" alt="Real-time building metrics rendered as a flower visualization" title="Real-time building data as data art" /></a>
                 </div>
-                <p class="caption">System overview · the installation at the ÉTS library · real-time building data as data art</p>
             </div>
             <div class="project-text">
-                <p class="tags">Master's research · ÉTS Library · SQL · Building Automation System</p>
-                <h3>The Garden of Sensors: data art for pro-environmental behaviour</h3>
-                <p>An interactive installation that turns real-time building data into data art, to encourage pro-environmental behaviour. I analyzed operational and energy data from SQL databases and the Building Automation System to find sustainability indicators, worked with a multidisciplinary team on the experience, and measured its effect on visitors with surveys.</p>
+                <p class="tags">Master's research · SQL · BAS data</p>
+                <h3>The Garden of Sensors: building data as art</h3>
+                <p>An installation at the ÉTS library that turns live building data into data art to encourage greener behaviour. I found the sustainability indicators in the BAS and SQL data and measured the effect with visitor surveys.</p>
                 <p class="links">
                     <a href="https://www.sciencedirect.com/science/article/abs/pii/S2214629626001970" target="_blank" rel="noopener">Published paper →</a>
                     <a href="https://www.youtube.com/watch?v=jq2QlhKJQD0" target="_blank" rel="noopener">Watch on YouTube →</a>
@@ -102,14 +99,14 @@
         <div class="cards">
             <article class="card">
                 <p class="tags">Python · pandas · Jupyter</p>
-                <h3>Toy M&amp;V workflow for building tune-up savings</h3>
-                <p>A public-data version of a Measurement &amp; Verification workflow, using the City of Seattle building benchmarking data. I compared weather-normalized site EUI for 297 office buildings of 50,000 sq ft and up, before (2017) and after (2019). The median savings estimate is 4.21%, and 61.3% of buildings used less energy afterwards. The notebook also lists its limits: no verified tune-up dates and only annual data.</p>
+                <h3>Toy M&amp;V workflow for tune-up savings</h3>
+                <p>A Measurement &amp; Verification workflow on Seattle benchmarking data: weather-normalized energy use for 297 offices, before and after tune-ups. Median savings: 4.21%.</p>
                 <p class="links"><a href="https://github.com/saba-kakavand/Toy-M-V-Workflow-for-Building-Tune-Up-Savings" target="_blank" rel="noopener">Notebook on GitHub →</a></p>
             </article>
             <article class="card">
-                <p class="tags">NRC research collaboration · simulation · sensitivity analysis</p>
-                <h3>Sensitivity analysis of building energy performance</h3>
-                <p>Sensitivity analysis on engineering simulation models to see which operational variables drive system performance, with analytical outputs and visualizations to support interpretation and optimization.</p>
+                <p class="tags">NRC collaboration · simulation</p>
+                <h3>What drives building energy performance</h3>
+                <p>Sensitivity analysis on simulation models to find which operating variables drive building performance.</p>
             </article>
         </div>
     </section>
