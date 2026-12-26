@@ -9,8 +9,19 @@
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" />
     <link rel="stylesheet" href="../../css/site.css" />
+    <style>
+        /* this page only: the app's sky, a soft gradient that is a little darker at the top, with clouds */
+        body.sky { --line: #c3d9ea; --muted: #56697f; --paper: #f6fafd;
+                   background: linear-gradient(180deg, #b6d3eb 0%, #d6e9f6 45%, #e8f2fa 100%) fixed; }
+        body.sky .topbar { background: rgba(182, 211, 235, .94); }
+        .story-hero { position: relative; }
+        .cloud { position: absolute; fill: #f3f8fc; pointer-events: none; z-index: -1; }
+        .cloud.c1 { width: 150px; top: 10px; left: -110px; }
+        .cloud.c2 { width: 120px; top: 20px; right: 280px; }
+        .cloud.c3 { width: 90px; bottom: 30px; right: -20px; }
+    </style>
 </head>
-<body>
+<body class="sky">
 
 <header class="topbar">
     <a class="brand" href="../../">Saba Kakavand</a>
@@ -22,6 +33,9 @@
 <main>
 
     <section class="hero wrap story-hero">
+        <svg class="cloud c1" viewBox="0 0 200 80" aria-hidden="true"><circle cx="60" cy="50" r="28"/><circle cx="100" cy="36" r="34"/><circle cx="140" cy="52" r="24"/><rect x="40" y="50" width="120" height="28" rx="14"/></svg>
+        <svg class="cloud c2" viewBox="0 0 200 80" aria-hidden="true"><circle cx="60" cy="50" r="28"/><circle cx="100" cy="36" r="34"/><circle cx="140" cy="52" r="24"/><rect x="40" y="50" width="120" height="28" rx="14"/></svg>
+        <svg class="cloud c3" viewBox="0 0 200 80" aria-hidden="true"><circle cx="60" cy="50" r="28"/><circle cx="100" cy="36" r="34"/><circle cx="140" cy="52" r="24"/><rect x="40" y="50" width="120" height="28" rx="14"/></svg>
         <div>
             <p class="eyebrow">Case study · Python · Streamlit · JavaScript</p>
             <h1>A data story of Canada's rental market</h1>
