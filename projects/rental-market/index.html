@@ -7,7 +7,7 @@
     <meta name="author" content="Saba Kakavand" />
     <title>A data story of Canada's rental market · Saba Kakavand</title>
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=Caveat:wght@500&display=swap" />
     <link rel="stylesheet" href="../../css/site.css" />
     <style>
         /* this page only: the app's sky, a soft gradient that is a little darker at the top, with clouds */
@@ -19,6 +19,31 @@
         .cloud.c1 { width: 150px; top: 10px; left: -110px; }
         .cloud.c2 { width: 120px; top: 20px; right: 280px; }
         .cloud.c3 { width: 90px; bottom: 30px; right: -20px; }
+        /* magazine layout: one text column, big pictures in between, sketches pinned to the sides */
+        .mag { max-width: 700px; margin: 0 auto; padding: 10px 24px 40px; font-size: 1.12rem; line-height: 1.8; }
+        .mag h2 { font: 700 2.1rem/1.2 var(--serif); margin: 70px 0 18px; clear: both; }
+        .mag h2 small { display: block; font: 600 .8rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+        .mag p { margin: 0 0 1.1em; }
+        .mag figure { margin: 0; }
+        .mag figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+        .wide { position: relative; left: 50%; transform: translateX(-50%); width: min(1080px, 94vw); margin: 44px 0 !important; clear: both; }
+        .wide img { width: 100%; border-radius: 14px; box-shadow: 0 14px 40px rgba(29,43,74,.16); }
+        .wide figcaption { text-align: center; }
+        .pin { width: 290px; background: #fff; padding: 10px 10px 4px; box-shadow: 0 10px 26px rgba(29,43,74,.18); }
+        .pin.right { float: right; margin: 8px -150px 22px 32px !important; transform: rotate(2.2deg); }
+        .pin.left { float: left; margin: 8px 32px 22px -150px !important; transform: rotate(-2deg); }
+        .pin figcaption { font-family: "Caveat", "Segoe Print", cursive; font-size: 1.15rem; color: var(--navy); text-align: center; margin: 4px 0 2px; }
+        .pull { font: 700 1.9rem/1.3 var(--serif); color: var(--accent); margin: 46px -40px; text-align: center; clear: both; }
+        .numbers { display: flex; justify-content: space-between; gap: 20px; margin: 30px 0; text-align: center; }
+        .numbers b { display: block; font: 700 2.6rem/1.1 var(--serif); }
+        .numbers span { font-size: .85rem; color: var(--muted); }
+        .measures { list-style: none; padding: 0; margin: 26px 0; }
+        .measures li { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+        .measures img { width: 190px; }
+        .thanks { background: var(--paper); border-radius: 14px; padding: 22px 26px; margin-top: 50px; }
+        @media (max-width: 1100px) { .pin.right { margin-right: 0 !important; } .pin.left { margin-left: 0 !important; } .pull { margin: 40px 0; } }
+        @media (max-width: 700px) { .pin.right, .pin.left { float: none; width: auto; margin: 26px 0 !important; }
+                                    .measures li { grid-template-columns: 1fr; } .numbers { flex-direction: column; } }
     </style>
 </head>
 <body class="sky">
@@ -39,151 +64,89 @@
         <div>
             <p class="eyebrow">Case study · Python · Streamlit · JavaScript</p>
             <h1>A data story of Canada's rental market</h1>
-            <p class="lead">My Data Visualization Society mentorship project: how I turned CMHC's Rental Market Survey into one picture of 32 cities, where each city is a balloon. This page follows the talk I give about the project, one slide at a time.</p>
+            <p class="lead">My Data Visualization Society mentorship project: how I turned CMHC's Rental Market Survey into one picture of 32 cities, where each city is a balloon. This is the story of how the idea took shape.</p>
             <div class="buttons">
                 <a class="button" href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Open the live app</a>
                 <a class="button ghost" href="https://github.com/saba-kakavand/Canadian_Rental_Market" target="_blank" rel="noopener">Code on GitHub</a>
-                <a class="button ghost" href="https://github.com/saba-kakavand/Canadian_Rental_Market/raw/main/presentation/rental-market-talk.pptx">Slides (PowerPoint)</a>
+                <a class="button ghost" href="https://github.com/saba-kakavand/Canadian_Rental_Market/raw/main/presentation/rental-market-talk.pdf">Slides (PDF)</a>
             </div>
         </div>
         <img class="story-art" src="balloon-house.png" alt="Three balloons lifting a small house" />
     </section>
 
-    <section class="wrap story">
+    <article class="mag">
 
-        <h2>1 · The question</h2>
-        <div class="step">
-            <a href="slides/slide-02.jpg" target="_blank"><img src="slides/slide-02.jpg" alt="Slide: why this dataset, it started in my building" /></a>
-            <div>
-                <h3>It started in my building</h3>
-                <p>Over the past year, after a brutal rent increase, I watched my neighbours move out one by one, some of them friends. When my rent went up, I took the risk and refused; it was accepted, with no consequence from the tribunal. The empty units are slowly being rented again, at much higher rents.</p>
-                <p>That left me with a question: what is really driving the rent market?</p>
-            </div>
+        <h2><small>1 · The question</small>It started in my building</h2>
+        <p>After a brutal rent increase over the past year, I watched my neighbours move out one by one, some of whom I had become friends with. When my own rent went up, I took the risk and refused; it was easily accepted, with no consequence from the tribunal. Today, the empty units are slowly being rented again at much higher rents.</p>
+        <p>I couldn't stop wondering: what is actually happening in the rent market?</p>
+        <p>So I zoomed out from my building to the whole country. At the national level, the answer looks calm:</p>
+        <div class="numbers">
+            <div><b>+2.6%</b><span>2-bed rent rise in 2026,<br>down from +5.0%</span></div>
+            <div><b>4.3%</b><span>of rental homes empty,<br>up from 3.1%</span></div>
+            <div><b>32</b><span>cities with enough<br>data to compare</span></div>
         </div>
-        <div class="step">
-            <a href="slides/slide-03.jpg" target="_blank"><img src="slides/slide-03.jpg" alt="Slide: where in Canada is renting getting harder" /></a>
-            <div>
-                <h3>The national number looks calm</h3>
-                <p>Across Canada, 2-bedroom rents rose 2.6% this year, down from 5%, and vacancy went from 3.1% to 4.3%. But Canada isn't one market: Calgary and Thunder Bay moved in opposite directions. The gap between the national number and each city is what this project is about.</p>
-            </div>
-        </div>
+        <p>But Canada isn't one market. Calgary and Thunder Bay moved in opposite directions, and the gap between the national number and each city is what this project is about.</p>
 
-        <h2>2 · The data</h2>
-        <div class="step">
-            <a href="slides/slide-04.jpg" target="_blank"><img src="slides/slide-04.jpg" alt="Slide: the dataset and the five cleaning steps" /></a>
-            <div>
-                <h3>CMHC's survey, cleaned in five steps</h3>
-                <p>CMHC surveys landlords of purpose-built rentals every October. I used five years, 2022 to 2026, and two tables from each file: city totals, and new versus sitting tenants.</p>
-                <p>The Excel headers span several rows, so I read columns by position. Hidden values (**) become missing, city names are tidied, and the tables are joined by city. A check warns me if CMHC changes the file layout. In the end, 32 cities have usable data.</p>
-            </div>
-        </div>
+        <h2><small>2 · The data</small>A survey with holes in it</h2>
+        <p>The data is CMHC's Rental Market Survey. Every October, CMHC surveys landlords of purpose-built rentals. I used five years, 2022 to 2026, and two tables from each file: city totals, and what new tenants pay compared with people who stayed.</p>
+        <p>This project was meant to stretch me on data I had never worked with: a time-based dataset where parts are sometimes missing. The Excel headers span several rows, so I read columns by position. CMHC hides unreliable numbers with two stars, and those become missing values. Then I tidied the city names and joined the tables by city.</p>
 
-        <h2>3 · The design</h2>
-        <div class="step">
-            <a href="slides/slide-05.jpg" target="_blank"><img src="slides/slide-05.jpg" alt="Slide: picking a chart from the type of question" /></a>
-            <div>
-                <h3>Start from the question</h3>
-                <p>I sorted my questions by type, because the type picks the chart: a ranking is a lollipop, a distribution is a box plot, a correlation is a scatter plot, and comparing new and sitting tenants is a dumbbell.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-06.jpg" target="_blank"><img src="slides/slide-06.jpg" alt="Slide: lollipop chart of the 2-bedroom rent rise, top 12 cities" /></a>
-            <div>
-                <h3>One chart per question wasn't enough</h3>
-                <p>I started the usual way: cleaning the data, then building one chart per question. The charts were relatable, but I had five things to say about each city and I was still lost in numbers and single-purpose charts. I wanted to <em>feel</em> what is happening.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-07.jpg" target="_blank"><img src="slides/slide-07.jpg" alt="Slide: a lollipop chart turned upright becomes a balloon" /></a>
-            <div>
-                <h3>What does rent remind me of?</h3>
-                <p>Home, of course. Stability. Comfort. And yet rent is often the opposite: unpredictable and unstable.</p>
-                <p>I had been working with lollipop charts a lot, and I wondered if they could be more playful. What if one lollipop showed most of the data? I switched the direction of the chart, and it started to look like a balloon. A balloon can inflate when many homes are empty, change colour with the rent, rise when the rent keeps rising (like my neighbours who flew away), and get wobbly when the rent goes up and down.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-08.jpg" target="_blank"><img src="slides/slide-08.jpg" alt="Slide: my first sketch of the questions, a map idea and balloons on a line" /></a>
-            <div>
-                <h3>Every question on one page</h3>
-                <p>My first sketch listed the measures and my questions. A map of Canada with small charts in each city was too crowded. At the bottom is the balloon: one per city, where every part of the balloon is a measure.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-09.jpg" target="_blank"><img src="slides/slide-09.jpg" alt="Slide: the five measures of one balloon" /></a>
-            <div>
-                <h3>One balloon, five measures</h3>
-                <ul class="plain">
-                    <li><b>Height:</b> the 2-bedroom rent rise in one year.</li>
-                    <li><b>Size:</b> the share of empty homes. The dashed circle is the Canadian average, 4.3%.</li>
-                    <li><b>Colour:</b> the average 2-bedroom rent, in $500 steps. Higher rent, darker balloon.</li>
-                    <li><b>Stripes:</b> one stripe for each 10% more that new tenants pay than people who stayed.</li>
-                    <li><b>String &amp; sway:</b> the wavier the string and the more the balloon sways, the more this year's rise differs from last year's.</li>
-                </ul>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-10.jpg" target="_blank"><img src="slides/slide-10.jpg" alt="Slide: table of each measure with the highest, middle and lowest city" /></a>
-            <div>
-                <h3>Each measure in real cities</h3>
-                <p>Thunder Bay's rent rose fastest (+8.8%), while Calgary's fell and it has the most empty homes (6.6%). Vancouver is the most expensive at about $2,420 for a 2-bedroom. In Hamilton a new tenant pays 30% more than one who stayed, which is my building's story. Saguenay is the most unsteady market.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-11.jpg" target="_blank"><img src="slides/slide-11.jpg" alt="Slide: Montréal rise computed by size versus CMHC's official number" /></a>
-            <div>
-                <h3>Why height uses CMHC's 2-bed number</h3>
-                <p>Computing the rise from yearly averages gave Montréal anything from +2.3% to +8.9%, because the mix of buildings changes, not only the rents. CMHC's official change follows the same units both years, but only for 2-bedrooms. A less complete but correct measure beats a complete but noisy one.</p>
-            </div>
-        </div>
+        <h2><small>3 · The design</small>Lost in numbers</h2>
+        <p>I started the usual way: cleaning the data, then building one chart per question. A lollipop chart for the ranking, a scatter plot for the correlation, a dumbbell for new versus sitting tenants.</p>
+        <figure class="wide"><img src="slides/slide-06.jpg" alt="Lollipop chart of the 2-bedroom rent rise, top 12 cities" loading="lazy" /><figcaption>One of my first charts: clear, but it answers one question at a time.</figcaption></figure>
+        <p>They were relatable, but I had five things to say about each city, and I was still lost in numbers and single-purpose charts.</p>
+        <p class="pull">I wanted to feel what is happening.</p>
 
-        <h2>4 · The result</h2>
-        <div class="step">
-            <a href="slides/slide-12.jpg" target="_blank"><img src="slides/slide-12.jpg" alt="Slide: the balloon chart of 32 cities and its hover card" /></a>
-            <div>
-                <h3>32 cities in one picture</h3>
-                <p>West is on the left, east on the right. The boxes on top call out the stories: the biggest rise, the most expensive city, the most empty homes and the most unsteady market. Hover any balloon for its exact numbers. A short tour after the intro explains each part on real cities, and hovering a part of the legend explains it again any time.</p>
-                <p class="links"><a href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Try it in the live app →</a></p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-13.jpg" target="_blank"><img src="slides/slide-13.jpg" alt="Slide: sketches of the time line and the intro" /></a>
-            <div>
-                <h3>Five years and an intro</h3>
-                <p>I kept sketching. I built a time line from 2022 to 2026 that you drag to change the year, and an intro: a breathing house full of balloons that bursts into the chart. I left out one house per apartment type, because CMHC only splits rent by type from 2025.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-14.jpg" target="_blank"><img src="slides/slide-14.jpg" alt="Slide: scatter plot of vacancy against rent rise" /></a>
-            <div>
-                <h3>Where more homes sit empty, rents rise less</h3>
-                <p>Across cities, more empty homes go with slower rent rises. The correlation is −0.3, so it's weak, and it's a pattern, not a cause: supply, immigration and interest rates all play a part, and I don't model them.</p>
-            </div>
-        </div>
+        <figure class="pin right"><img src="img/sketch-first.jpg" alt="My first sketch: the questions, a map idea and balloons hanging from a line" loading="lazy" /><figcaption>my first sketch</figcaption></figure>
+        <p>So I asked myself: what does rent remind me of?</p>
+        <p>Home, of course. Stability. Comfort. And yet rent is often the opposite: unpredictable and unstable.</p>
+        <p>I'd been working with lollipop charts a lot, and at some point I looked at them and thought: what if they could be more playful? What if one lollipop presented most of the data? I flipped the direction of the chart and, boom, it started to look like a… balloon!</p>
+        <p>The balloon had every quality I wanted. It inflates, it wobbles, it changes colour, and it floats away, like my neighbours who flew away.</p>
+        <figure class="wide"><img src="slides/slide-07.jpg" alt="A lollipop chart, turned upright, becomes a balloon" loading="lazy" /></figure>
 
-        <h2>5 · How it's built, and its limits</h2>
-        <div class="step">
-            <a href="slides/slide-15.jpg" target="_blank"><img src="slides/slide-15.jpg" alt="Slide: pipeline from CMHC Excel to pandas, JSON, SVG and Streamlit" /></a>
-            <div>
-                <h3>Small Python, one custom chart</h3>
-                <p>pandas reads the five Excel files and adds the measures, one row per city goes into JSON, and the balloons are hand-written SVG and JavaScript because no chart library had this mark. Streamlit hosts three pages: the poster, how to read the balloons, and Dig deeper. Eleven tests compare results with numbers I looked up by hand, and they caught real bugs.</p>
-            </div>
-        </div>
-        <div class="step">
-            <a href="slides/slide-16.jpg" target="_blank"><img src="slides/slide-16.jpg" alt="Slide: limits and next steps" /></a>
-            <div>
-                <h3>What it can't tell you yet</h3>
-                <p>Five survey years is still short, the rise is 2-bedroom only, the all-sizes rent is an estimate, and CMHC covers purpose-built rentals, not condos or basement suites. Next, I'd like to add older surveys, compare rent with local income and show rent by apartment type for every year.</p>
-            </div>
-        </div>
+        <h2><small>4 · The balloon</small>One balloon, five measures</h2>
+        <figure class="pin left"><img src="img/sketch-measures.jpg" alt="My sketch of the five measures" loading="lazy" /><figcaption>one drawing per measure</figcaption></figure>
+        <p>Each balloon is a city, and every part of it carries one number. Put them all together and one balloon can tell a city's story.</p>
+        <p>The hardest part was making it readable. A short tour after the intro explains each part on two real cities, and a separate page, "How to read the balloons", shows a person holding two balloons side by side.</p>
+        <ul class="measures">
+            <li><img src="img/r_height.png" alt="" /><div><b>Height:</b> the higher it floats, the more the 2-bed rent rose in one year.</div></li>
+            <li><img src="img/r_size.png" alt="" /><div><b>Size:</b> a bigger balloon means more empty homes. The dashed circle is the Canadian average.</div></li>
+            <li><img src="img/r_colour.png" alt="" /><div><b>Colour:</b> the darker the balloon, the higher the rent.</div></li>
+            <li><img src="img/r_band.png" alt="" /><div><b>Stripes:</b> each stripe means new tenants pay 10% more than people who stayed.</div></li>
+            <li><img src="img/r_string.png" alt="" /><div><b>String &amp; sway:</b> the wavier the string, the more this year's rent rise differs from last year's.</div></li>
+        </ul>
+        <p>One detail mattered more than I expected: the height uses CMHC's official 2-bedroom change, which follows the same apartments both years. When I computed the rise myself from yearly averages, Montréal came out anywhere from +2.3% to +8.9%, because the mix of buildings changes, not only the rents.</p>
 
-        <h2>Thanks</h2>
-        <p>To my mentor, Vishnuvardhan Reddy Kaithapuram, for helping me shape this idea from rough sketches into a working app, and to Juan Duran, who tested the dashboard word by word. Without his testing it was just a cute and extremely confusing visual.</p>
+        <h2><small>5 · The result</small>32 cities, west to east</h2>
+        <p>Every balloon is a city, from Nanaimo on the left to St. John's on the right. The boxes on top call out the stories: the most expensive city, the most empty homes, the biggest rise and the most wobbly market.</p>
+        <figure class="wide"><img src="img/poster.jpg" alt="The balloon chart of 32 Canadian cities, 2026" loading="lazy" /><figcaption>October 2026. Thunder Bay is really reaching for the sky.</figcaption></figure>
+        <figure class="pin right"><img src="img/hover.jpg" alt="Hover card with one city's numbers" loading="lazy" /><figcaption>hover a balloon for its story</figcaption></figure>
+        <p>Hover or click any balloon and it tells you its numbers in plain words. The picture is for the pattern, and the card is for the detail.</p>
+        <p>Then I kept sketching. A time line from 2022 to 2026 that you drag, so the balloons float to each year's height. And an intro: a house so full of balloons that its walls breathe, until you click it and the balloons fly out to their cities.</p>
+        <figure class="wide"><img src="img/sketch-intro.jpg" alt="Sketch of the intro: a house full of balloons bulges, bursts, and the balloons become cities" loading="lazy" /><figcaption>The intro, sketched: the house bulges, bursts, and the balloons become cities.</figcaption></figure>
+        <figure class="pin left"><img src="img/sketch-years.jpg" alt="Sketch of a time bar from 2022 to 2026 and houses for each apartment type" loading="lazy" /><figcaption>the time line, and a house per apartment type</figcaption></figure>
+        <p>One idea I left out: a house for each apartment type, from studio to 3-bedroom. CMHC only splits rent by apartment type from 2025, so the older years couldn't show it, and I'd rather leave it out than show it for some years only.</p>
+        <p class="links"><a href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Check out your city: how did its balloon change over time? →</a></p>
+
+        <h2><small>6 · What I found</small>Partial answers</h2>
+        <p>In every year except 2024, cities with more empty homes had smaller rent increases. The link is weak to moderate, and it's a pattern, not a cause: supply, immigration and interest rates all play a part.</p>
+        <figure class="wide"><img src="slides/slide-14.jpg" alt="Scatter plot of vacancy against rent rise, 32 cities" loading="lazy" /></figure>
+        <p>And this year, Canada's vacancy rate is the highest in six years (4.3%, up from 3.2% in 2021), while the rent rise is the lowest (2.6%). Do we now have some leverage over landlords? If we know the stats, could we make better decisions and make more room for negotiation?</p>
+
+        <h2><small>7 · Behind the scenes</small>Small Python, one custom chart</h2>
+        <p>pandas reads the five Excel files and adds the measures, and the balloons are hand-written SVG and JavaScript, because no chart library had this mark. Streamlit hosts three pages: the balloons, how to read them, and a "Dig deeper" page with regular charts. Eleven tests compare the results with numbers I looked up by hand, and they caught real bugs.</p>
+        <p>It can't tell you everything yet. Five survey years is still short, the rise is 2-bedroom only, and CMHC covers purpose-built rentals, not condos or basement suites. Next, I'd like to add older surveys and compare rent with local income.</p>
+
+        <div class="thanks">
+            <p><b>Thank you</b> to my mentor, Vishnuvardhan Reddy Kaithapuram, for guiding me from rough sketches to a working app. And to Juan Duran, who patiently tested the dashboard piece by piece. Without his feedback, this would have been just a cute and extremely confusing visual.</p>
+        </div>
 
         <div class="buttons story-end">
             <a class="button" href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Open the live app</a>
+            <a class="button ghost" href="https://github.com/saba-kakavand/Canadian_Rental_Market/raw/main/presentation/rental-market-talk.pdf">Slides (PDF)</a>
             <a class="button ghost" href="../../#projects">Back to all work</a>
         </div>
-    </section>
+    </article>
 
 </main>
 
