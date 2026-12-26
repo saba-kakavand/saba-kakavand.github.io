@@ -59,8 +59,8 @@
             <a href="slides/slide-04.jpg" target="_blank"><img src="slides/slide-04.jpg" alt="Slide: the dataset and the five cleaning steps" /></a>
             <div>
                 <h3>CMHC's survey, cleaned in five steps</h3>
-                <p>CMHC surveys landlords of purpose-built rentals every October. I used the 2025 and 2026 files, two tables from each: city totals, and new versus sitting tenants.</p>
-                <p>The Excel headers span several rows, so I read columns by position. Hidden values (**) become missing, city names are tidied, and the tables are joined by city. A check warns me if CMHC changes the file layout. In the end, 32 cities have usable data for both years.</p>
+                <p>CMHC surveys landlords of purpose-built rentals every October. I used five years, 2022 to 2026, and two tables from each file: city totals, and new versus sitting tenants.</p>
+                <p>The Excel headers span several rows, so I read columns by position. Hidden values (**) become missing, city names are tidied, and the tables are joined by city. A check warns me if CMHC changes the file layout. In the end, 32 cities have usable data.</p>
             </div>
         </div>
 
@@ -80,28 +80,34 @@
             </div>
         </div>
         <div class="step">
-            <a href="slides/slide-07.jpg" target="_blank"><img src="slides/slide-07.jpg" alt="Slide: hand sketch of the balloon and the five measures" /></a>
+            <a href="slides/slide-07.jpg" target="_blank"><img src="slides/slide-07.jpg" alt="Slide: my first sketch of the questions, a map idea and balloons on a line" /></a>
+            <div>
+                <h3>Every question on one page</h3>
+                <p>My first sketch listed the measures and my questions. A map of Canada with small charts in each city was too crowded. The idea that stuck was at the bottom: one balloon per city, where every part of the balloon is a measure. It came from the film <em>Up</em>: a home lifted by balloons, and how stable that home is.</p>
+            </div>
+        </div>
+        <div class="step">
+            <a href="slides/slide-08.jpg" target="_blank"><img src="slides/slide-08.jpg" alt="Slide: the five measures of one balloon" /></a>
             <div>
                 <h3>One balloon, five measures</h3>
-                <p>My sketch came from the film <em>Up</em>: a home lifted by balloons, and how stable that home is.</p>
                 <ul class="plain">
-                    <li><b>Height:</b> the 2-bedroom rent rise.</li>
-                    <li><b>Size:</b> the share of empty homes. The dashed ring is Canada's 4.3%.</li>
-                    <li><b>Colour:</b> the average rent, in $200 steps.</li>
-                    <li><b>Band:</b> one line for each 10% more that new tenants pay.</li>
-                    <li><b>String:</b> wavier, and the balloon sways more, when this year's rise differs from last year's.</li>
+                    <li><b>Height:</b> the 2-bedroom rent rise in one year.</li>
+                    <li><b>Size:</b> the share of empty homes. The dashed circle is the Canadian average, 4.3%.</li>
+                    <li><b>Colour:</b> the average 2-bedroom rent, in $500 steps. Higher rent, darker balloon.</li>
+                    <li><b>Stripes:</b> one stripe for each 10% more that new tenants pay than people who stayed.</li>
+                    <li><b>String &amp; sway:</b> the wavier the string and the more the balloon sways, the more this year's rise differs from last year's.</li>
                 </ul>
             </div>
         </div>
         <div class="step">
-            <a href="slides/slide-08.jpg" target="_blank"><img src="slides/slide-08.jpg" alt="Slide: table of each measure with the highest, middle and lowest city" /></a>
+            <a href="slides/slide-09.jpg" target="_blank"><img src="slides/slide-09.jpg" alt="Slide: table of each measure with the highest, middle and lowest city" /></a>
             <div>
                 <h3>Each measure in real cities</h3>
-                <p>Thunder Bay's rent rose fastest (+8.8%), while Calgary's fell and it has the most empty homes (6.6%). Vancouver is the most expensive at about $1,980. In St. John's a new tenant pays 26% more than one who stayed, which is my building's story. Saguenay is the most unsteady market.</p>
+                <p>Thunder Bay's rent rose fastest (+8.8%), while Calgary's fell and it has the most empty homes (6.6%). Vancouver is the most expensive at about $2,420 for a 2-bedroom. In Hamilton a new tenant pays 30% more than one who stayed, which is my building's story. Saguenay is the most unsteady market.</p>
             </div>
         </div>
         <div class="step">
-            <a href="slides/slide-09.jpg" target="_blank"><img src="slides/slide-09.jpg" alt="Slide: Montréal rise computed by size versus CMHC's official number" /></a>
+            <a href="slides/slide-10.jpg" target="_blank"><img src="slides/slide-10.jpg" alt="Slide: Montréal rise computed by size versus CMHC's official number" /></a>
             <div>
                 <h3>Why height uses CMHC's 2-bed number</h3>
                 <p>Computing the rise from yearly averages gave Montréal anything from +2.3% to +8.9%, because the mix of buildings changes, not only the rents. CMHC's official change follows the same units both years, but only for 2-bedrooms. A less complete but correct measure beats a complete but noisy one.</p>
@@ -110,15 +116,22 @@
 
         <h2>4 · The result</h2>
         <div class="step">
-            <a href="slides/slide-10.jpg" target="_blank"><img src="slides/slide-10.jpg" alt="Slide: the balloon chart of 32 cities and its hover card" /></a>
+            <a href="slides/slide-11.jpg" target="_blank"><img src="slides/slide-11.jpg" alt="Slide: the balloon chart of 32 cities and its hover card" /></a>
             <div>
                 <h3>32 cities in one picture</h3>
-                <p>West is on the left, east on the right. The boxes on top call out the stories: the biggest rise, the most expensive city, the most empty homes and the most unsteady market. Hover any balloon for its exact numbers.</p>
+                <p>West is on the left, east on the right. The boxes on top call out the stories: the biggest rise, the most expensive city, the most empty homes and the most unsteady market. Hover any balloon for its exact numbers. A short tour after the intro explains each part on real cities, and hovering a part of the legend explains it again any time.</p>
                 <p class="links"><a href="https://canadianrentalmarket.streamlit.app/" target="_blank" rel="noopener">Try it in the live app →</a></p>
             </div>
         </div>
         <div class="step">
-            <a href="slides/slide-11.jpg" target="_blank"><img src="slides/slide-11.jpg" alt="Slide: scatter plot of vacancy against rent rise" /></a>
+            <a href="slides/slide-12.jpg" target="_blank"><img src="slides/slide-12.jpg" alt="Slide: sketches of the time line and the intro" /></a>
+            <div>
+                <h3>Five years and an intro</h3>
+                <p>I kept sketching. I built a time line from 2022 to 2026 that you drag to change the year, and an intro: a breathing house full of balloons that bursts into the chart. I left out one house per apartment type, because CMHC only splits rent by type from 2025.</p>
+            </div>
+        </div>
+        <div class="step">
+            <a href="slides/slide-13.jpg" target="_blank"><img src="slides/slide-13.jpg" alt="Slide: scatter plot of vacancy against rent rise" /></a>
             <div>
                 <h3>Where more homes sit empty, rents rise less</h3>
                 <p>Across cities, more empty homes go with slower rent rises. The correlation is −0.3, so it's weak, and it's a pattern, not a cause: supply, immigration and interest rates all play a part, and I don't model them.</p>
@@ -127,17 +140,17 @@
 
         <h2>5 · How it's built, and its limits</h2>
         <div class="step">
-            <a href="slides/slide-12.jpg" target="_blank"><img src="slides/slide-12.jpg" alt="Slide: pipeline from CMHC Excel to pandas, JSON, SVG and Streamlit" /></a>
+            <a href="slides/slide-14.jpg" target="_blank"><img src="slides/slide-14.jpg" alt="Slide: pipeline from CMHC Excel to pandas, JSON, SVG and Streamlit" /></a>
             <div>
                 <h3>Small Python, one custom chart</h3>
-                <p>pandas reads the two Excel files and adds the measures, one row per city goes into JSON, and the balloons are hand-written SVG and JavaScript because no chart library had this mark. Streamlit hosts it. Nine tests compare results with numbers I looked up by hand, and they caught real bugs.</p>
+                <p>pandas reads the five Excel files and adds the measures, one row per city goes into JSON, and the balloons are hand-written SVG and JavaScript because no chart library had this mark. Streamlit hosts three pages: the poster, how to read the balloons, and Dig deeper. Eleven tests compare results with numbers I looked up by hand, and they caught real bugs.</p>
             </div>
         </div>
         <div class="step">
-            <a href="slides/slide-13.jpg" target="_blank"><img src="slides/slide-13.jpg" alt="Slide: limits and next steps" /></a>
+            <a href="slides/slide-15.jpg" target="_blank"><img src="slides/slide-15.jpg" alt="Slide: limits and next steps" /></a>
             <div>
                 <h3>What it can't tell you yet</h3>
-                <p>Two survey years is short, the rise is 2-bedroom only, the all-sizes rent is an estimate, and CMHC covers purpose-built rentals, not condos or basement suites. Next, I'd like to add older surveys, compare rent with local income and animate the years.</p>
+                <p>Five survey years is still short, the rise is 2-bedroom only, the all-sizes rent is an estimate, and CMHC covers purpose-built rentals, not condos or basement suites. Next, I'd like to add older surveys, compare rent with local income and show rent by apartment type for every year.</p>
             </div>
         </div>
 
